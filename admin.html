@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت — سید کاظم هاشمی</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.adm{max-width:1000px;margin:24px auto;padding:0 16px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:14px Vazirmatn;background:var(--card);color:var(--fg)}
+textarea{min-height:90px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.it{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)}.it img{width:44px;height:44px;border-radius:10px;object-fit:cover}.it .g{flex:1}
+.sm{height:34px;padding:0 12px;font-size:13px;white-space:nowrap}.red{background:#dc2626}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs div{position:relative}.thumbs img{height:80px;border-radius:8px;border:1px solid var(--line)}.thumbs button{position:absolute;top:2px;left:2px;background:#dc2626;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.sub{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:8px}.toast{position:fixed;bottom:20px;right:20px;background:var(--pri2);color:#fff;padding:12px 18px;border-radius:12px;z-index:99;display:none}
+.note{background:#fef3c7;color:#92400e;border-radius:12px;padding:10px 14px;font-size:13px}.chk{display:flex;gap:8px;align-items:center;margin-top:12px}.chk input{width:auto}
+@media(max-width:700px){.row,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="adm" id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+var $=function(s){return document.querySelector(s)},R=$('#root'),D=null,SHA=null,CFG=JSON.parse(localStorage.getItem('skh_admin')||'{}'),TAB='apps';
+var PL={android:'اندروید (APK)',windows:'ویندوز',ios:'آی‌او‌اس',mac:'مک',linux:'لینوکس',web:'نسخه وب'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},3500)}
+function b64(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
+function unb64(s){var bin=atob(s.replace(/\n/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function api(path,opt){opt=opt||{};return fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/'+path,{method:opt.method||'GET',headers:{'Authorization':'Bearer '+CFG.token,'Accept':'application/vnd.github+json'},body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error((j.message||r.statusText)+' ('+r.status+')')});return r.json()})}
+function login(){R.innerHTML='<div class="box" style="max-width:520px;margin:40px auto"><h2 style="margin-top:0">ورود به پنل مدیریت</h2><p class="muted">این بخش فقط برای مدیر سایت است. اطلاعات حساب GitHub خود را وارد کنید (راهنما: کتابچه، فصل ۵).</p>'+
+'<label>نام کاربری GitHub</label><input id="o" dir="ltr" value="'+esc(CFG.owner||guessOwner())+'"><label>نام مخزن (Repository)</label><input id="r" dir="ltr" value="'+esc(CFG.repo||guessRepo())+'"><label>شاخه (Branch)</label><input id="b" dir="ltr" value="'+esc(CFG.branch||'main')+'"><label>توکن دسترسی (Personal Access Token)</label><input id="t" type="password" dir="ltr" value="'+esc(CFG.token||'')+'">'+
+'<div class="chk"><input type="checkbox" id="rem" checked> مرا در این دستگاه به خاطر بسپار</div><button class="btn" style="width:100%;margin-top:14px" id="go">ورود</button><p id="err" style="color:#dc2626"></p><a href="./" class="muted">بازگشت به سایت</a></div>';
+$('#go').onclick=function(){CFG={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',token:$('#t').value.trim()};$('#go').textContent='در حال ورود…';load().then(function(){if($('#rem').checked)localStorage.setItem('skh_admin',JSON.stringify(CFG));draw()}).catch(function(e){$('#go').textContent='ورود';$('#err').textContent='خطا: '+e.message})}}
+function guessOwner(){var h=location.hostname;return h.indexOf('.github.io')>0?h.split('.')[0]:''}
+function guessRepo(){var h=location.hostname;if(h.indexOf('.github.io')<0)return'';var p=location.pathname.split('/').filter(Boolean);return p.length&&p[0]!='admin.html'?p[0]:h}
+function load(){return api('contents/data/site.json?ref='+CFG.branch+'&t='+Date.now()).then(function(j){SHA=j.sha;D=JSON.parse(unb64(j.content))})}
+function save(msg){toast('در حال ذخیره…');return api('contents/data/site.json',{method:'PUT',body:{message:msg||'update site data',content:b64(JSON.stringify(D,null,2)),sha:SHA,branch:CFG.branch}}).then(function(j){SHA=j.content.sha;toast('ذخیره شد ✓ — تغییرات حدود ۱ دقیقه بعد در سایت دیده می‌شود.')}).catch(function(e){toast('خطا در ذخیره: '+e.message);throw e})}
+function upload(file,folder){var MAX=folder=='files'?25:8;if(file.size>MAX*1048576){toast('حجم فایل بیشتر از '+MAX+' مگابایت است. برای فایل‌های بزرگ از Releases استفاده کنید (کتابچه، فصل ۷).');return Promise.reject(new Error('big'))}
+return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(file)}).then(function(c){var name=Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');toast('در حال بارگذاری '+file.name+' …');
+return api('contents/'+folder+'/'+name,{method:'PUT',body:{message:'upload '+name,content:c,branch:CFG.branch}}).then(function(){toast('بارگذاری شد ✓');return folder+'/'+name})})}
+function pick(accept,cb,multi){var i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=!!multi;i.onchange=function(){[].forEach.call(i.files,cb)};i.click()}
+function draw(){R.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">پنل مدیریت — '+esc(D.settings.siteName)+'</h2><span class="muted" dir="ltr">'+esc(CFG.owner+'/'+CFG.repo)+'</span></div><div style="display:flex;gap:6px"><a class="btn ghost sm" href="./" target="_blank">مشاهده سایت</a><button class="btn ghost sm" id="out">خروج</button></div></div>'+
+'<div class="tabs">'+[['apps','برنامه‌ها و بازی‌ها'],['cats','دسته‌بندی‌ها'],['set','تنظیمات سایت'],['bak','پشتیبان']].map(function(t){return'<button class="chip'+(TAB==t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div id="body"></div>';
+$('#out').onclick=function(){localStorage.removeItem('skh_admin');CFG={};login()};
+[].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){TAB=b.dataset.t;draw()}});
+({apps:appsTab,cats:catsTab,set:setTab,bak:bakTab})[TAB]()}
+function appsTab(){var B=$('#body');B.innerHTML='<button class="btn" id="add">+ افزودن برنامه یا بازی جدید</button><div style="margin-top:14px">'+(D.apps.length?D.apps.map(function(a,i){return'<div class="it"><img src="'+esc(a.icon||'favicon.svg')+'"><div class="g"><b>'+esc(a.name)+'</b> <span class="tag">'+(a.type=='game'?'بازی':'برنامه')+'</span> '+(a.visible===false?'<span class="tag acc">پنهان</span>':'')+(a.featured?' <span class="tag acc">ویژه</span>':'')+'<div class="muted" style="font-size:12px" dir="ltr">#/app/'+esc(a.id)+'</div></div><button class="btn ghost sm" data-up="'+i+'">▲</button><button class="btn sm" data-ed="'+i+'">ویرایش</button><button class="btn red sm" data-del="'+i+'">حذف</button></div>'}).join(''):'<p class="muted">هنوز برنامه‌ای اضافه نشده است.</p>')+'</div>';
+$('#add').onclick=function(){edit(null)};
+[].forEach.call(B.querySelectorAll('[data-ed]'),function(b){b.onclick=function(){edit(+b.dataset.ed)}});
+[].forEach.call(B.querySelectorAll('[data-up]'),function(b){b.onclick=function(){var i=+b.dataset.up;if(!i)return;var t=D.apps[i];D.apps[i]=D.apps[i-1];D.apps[i-1]=t;save('reorder apps').then(appsTab)}});
+[].forEach.call(B.querySelectorAll('[data-del]'),function(b){b.onclick=function(){var a=D.apps[+b.dataset.del];if(confirm('برنامه «'+a.name+'» حذف شود؟')){D.apps.splice(+b.dataset.del,1);save('delete '+a.id).then(appsTab)}}})}
+function edit(idx){var a=idx==null?{id:'',name:'',type:'app',category:(D.categories[0]||{}).id||'',featured:false,visible:true,version:'1.0.0',size:'',updated:new Date().toISOString().slice(0,10),icon:'',tagline:'',description:'',features:[],screenshots:[],downloads:[{platform:'android',url:'',label:'اندروید (APK)'}],plans:[],guide:''}:JSON.parse(JSON.stringify(D.apps[idx]));
+var B=$('#body');
+function dlHtml(){return a.downloads.map(function(d,i){return'<div class="sub"><div class="row3"><div><label>سیستم</label><select data-dp="'+i+'">'+Object.keys(PL).map(function(k){return'<option value="'+k+'"'+(d.platform==k?' selected':'')+'>'+PL[k]+'</option>'}).join('')+'</select></div><div><label>متن دکمه</label><input data-dl="'+i+'" value="'+esc(d.label)+'"></div><div><label>&nbsp;</label><button class="btn red sm" data-dx="'+i+'">حذف این لینک</button></div></div><label>لینک دانلود (https://… یا فایل بارگذاری‌شده)</label><div style="display:flex;gap:6px"><input dir="ltr" data-du="'+i+'" value="'+esc(d.url)+'"><button class="btn ghost sm" data-df="'+i+'">بارگذاری فایل</button></div></div>'}).join('')}
+function plHtml(){return a.plans.map(function(p,i){return'<div class="sub"><div class="row3"><div><label>نام نسخه</label><input data-pn="'+i+'" value="'+esc(p.name)+'"></div><div><label>قیمت</label><input data-pp="'+i+'" value="'+esc(p.price)+'"></div><div><label>&nbsp;</label><button class="btn red sm" data-px="'+i+'">حذف</button></div></div><label>امکانات این نسخه (هر خط یک مورد)</label><textarea data-pf="'+i+'">'+esc(p.features)+'</textarea></div>'}).join('')}
+function shHtml(){return a.screenshots.map(function(s,i){return'<div><img src="'+esc(s)+'"><button data-sx="'+i+'">×</button></div>'}).join('')||'<span class="muted">هنوز عکسی اضافه نشده.</span>'}
+B.innerHTML='<div class="box"><h3 style="margin-top:0">'+(idx==null?'افزودن برنامه جدید':'ویرایش «'+esc(a.name)+'»')+'</h3>'+
+'<div class="row"><div><label>نام برنامه *</label><input id="f_name" value="'+esc(a.name)+'"></div><div><label>آدرس صفحه (انگلیسی، مثلاً tank-manager)</label><input id="f_id" dir="ltr" value="'+esc(a.id)+'"></div></div>'+
+'<div class="row3"><div><label>نوع</label><select id="f_type"><option value="app">برنامه</option><option value="software">نرم‌افزار</option><option value="game">بازی</option></select></div><div><label>دسته‌بندی</label><select id="f_cat"><option value="">— بدون دسته —</option>'+D.categories.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('')+'</select></div><div><label>نسخه</label><input id="f_ver" value="'+esc(a.version)+'"></div></div>'+
+'<div class="row3"><div><label>حجم (مثلاً 18 MB)</label><input id="f_size" value="'+esc(a.size)+'"></div><div><label>تاریخ به‌روزرسانی</label><input id="f_upd" type="date" value="'+esc(a.updated)+'"></div><div><div class="chk"><input type="checkbox" id="f_vis"'+(a.visible!==false?' checked':'')+'> نمایش در سایت</div><div class="chk"><input type="checkbox" id="f_feat"'+(a.featured?' checked':'')+'> برنامه ویژه (صفحه اول)</div></div></div>'+
+'<label>آیکن برنامه (مربع، حداقل ۵۱۲×۵۱۲)</label><div style="display:flex;gap:8px;align-items:center"><img id="icp" src="'+esc(a.icon||'favicon.svg')+'" style="width:56px;height:56px;border-radius:12px;object-fit:cover"><input id="f_icon" dir="ltr" value="'+esc(a.icon)+'"><button class="btn ghost sm" id="icu">بارگذاری</button></div>'+
+'<label>معرفی کوتاه (یک خط)</label><input id="f_tag" value="'+esc(a.tagline)+'"><label>توضیحات کامل</label><textarea id="f_desc">'+esc(a.description)+'</textarea>'+
+'<label>امکانات (هر خط یک مورد)</label><textarea id="f_feats">'+esc((a.features||[]).join('\n'))+'</textarea>'+
+'<label>تصاویر پیش‌نمایش</label><div class="thumbs" id="shs">'+shHtml()+'</div><button class="btn ghost sm" id="shu" style="margin-top:8px">+ افزودن عکس</button>'+
+'<label>راهنمای نصب و استفاده</label><textarea id="f_guide">'+esc(a.guide)+'</textarea></div>'+
+'<div class="box"><h3 style="margin-top:0">فایل‌ها و لینک‌های دانلود</h3><p class="note">فایل تا ۲۵ مگابایت را مستقیم بارگذاری کنید. برای فایل‌های بزرگ‌تر (تا ۲ گیگابایت) از بخش Releases گیت‌هاب لینک بگذارید (کتابچه، فصل ۷).</p><div id="dls">'+dlHtml()+'</div><button class="btn ghost sm" id="dla">+ افزودن نسخه برای سیستم دیگر</button></div>'+
+'<div class="box"><h3 style="margin-top:0">نسخه‌ها و قیمت (رایگان / پرو / پریمیوم)</h3><p class="muted" style="font-size:13px">اولین نسخه رایگان حساب می‌شود؛ برای بقیه دکمه «درخواست فعال‌سازی در واتساپ» نمایش داده می‌شود.</p><div id="pls">'+plHtml()+'</div><button class="btn ghost sm" id="pla">+ افزودن نسخه</button></div>'+
+'<div style="display:flex;gap:8px"><button class="btn" id="sv">ذخیره برنامه</button><button class="btn ghost" id="cn">انصراف</button></div>';
+$('#f_type').value=a.type||'app';$('#f_cat').value=a.category||'';
+function collect(){a.name=$('#f_name').value.trim();a.id=($('#f_id').value.trim()||a.name).toLowerCase().replace(/\s+/g,'-').replace(/[^\w\-\u0600-\u06FF]/g,'');a.type=$('#f_type').value;a.category=$('#f_cat').value;a.version=$('#f_ver').value;a.size=$('#f_size').value;a.updated=$('#f_upd').value;a.visible=$('#f_vis').checked;a.featured=$('#f_feat').checked;a.icon=$('#f_icon').value.trim();a.tagline=$('#f_tag').value;a.description=$('#f_desc').value;a.features=$('#f_feats').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);a.guide=$('#f_guide').value;
+a.downloads.forEach(function(d,i){d.platform=$('[data-dp="'+i+'"]').value;d.label=$('[data-dl="'+i+'"]').value;d.url=$('[data-du="'+i+'"]').value.trim()});
+a.plans.forEach(function(p,i){p.name=$('[data-pn="'+i+'"]').value;p.price=$('[data-pp="'+i+'"]').value;p.features=$('[data-pf="'+i+'"]').value})}
+function rebind(){
+[].forEach.call(B.querySelectorAll('[data-dx]'),function(b){b.onclick=function(){collect();a.downloads.splice(+b.dataset.dx,1);$('#dls').innerHTML=dlHtml();rebind()}});
+[].forEach.call(B.querySelectorAll('[data-df]'),function(b){b.onclick=function(){pick('*/*',function(f){upload(f,'files').then(function(p){$('[data-du="'+b.dataset.df+'"]').value=p;if(!$('#f_size').value)$('#f_size').value=(f.size/1048576).toFixed(1)+' MB'})})}});
+[].forEach.call(B.querySelectorAll('[data-px]'),function(b){b.onclick=function(){collect();a.plans.splice(+b.dataset.px,1);$('#pls').innerHTML=plHtml();rebind()}});
+[].forEach.call(B.querySelectorAll('[data-sx]'),function(b){b.onclick=function(){a.screenshots.splice(+b.dataset.sx,1);$('#shs').innerHTML=shHtml();rebind()}})}
+rebind();
+$('#dla').onclick=function(){collect();a.downloads.push({platform:'windows',url:'',label:'ویندوز'});$('#dls').innerHTML=dlHtml();rebind()};
+$('#pla').onclick=function(){collect();a.plans.push({name:a.plans.length?'پرو':'رایگان',price:'',features:''});$('#pls').innerHTML=plHtml();rebind()};
+$('#icu').onclick=function(){pick('image/*',function(f){upload(f,'media').then(function(p){$('#f_icon').value=p;$('#icp').src=URL.createObjectURL(f)})})};
+$('#shu').onclick=function(){pick('image/*',function(f){upload(f,'media').then(function(p){a.screenshots.push(p);$('#shs').innerHTML=shHtml();rebind()})},true)};
+$('#cn').onclick=appsTab;
+$('#sv').onclick=function(){collect();if(!a.name)return toast('نام برنامه لازم است');var dup=D.apps.findIndex(function(x){return x.id==a.id});if(dup>-1&&dup!==idx)return toast('این آدرس صفحه قبلاً استفاده شده؛ آدرس دیگری بنویسید.');
+if(idx==null)D.apps.push(a);else D.apps[idx]=a;save((idx==null?'add ':'edit ')+a.id).then(appsTab).catch(function(){if(idx==null)D.apps.pop()})}}
+function catsTab(){var B=$('#body');B.innerHTML='<div class="box"><div style="display:flex;gap:8px"><input id="cn" placeholder="نام دسته (مثلاً بازی‌های کمپیوتری)"><button class="btn" id="ca">افزودن</button></div><div style="margin-top:12px">'+D.categories.map(function(c,i){return'<div class="it"><div class="g"><input data-cn="'+i+'" value="'+esc(c.name)+'"></div><button class="btn red sm" data-cd="'+i+'">حذف</button></div>'}).join('')+'</div><button class="btn" id="cs">ذخیره دسته‌بندی‌ها</button></div>';
+$('#ca').onclick=function(){var n=$('#cn').value.trim();if(!n)return;D.categories.push({id:'c'+Date.now(),name:n});save('add category').then(catsTab)};
+[].forEach.call(B.querySelectorAll('[data-cd]'),function(b){b.onclick=function(){if(confirm('این دسته حذف شود؟')){D.categories.splice(+b.dataset.cd,1);save('delete category').then(catsTab)}}});
+$('#cs').onclick=function(){D.categories.forEach(function(c,i){c.name=$('[data-cn="'+i+'"]').value});save('edit categories')}}
+var SF=[['siteName','نام سایت (دری)'],['siteNameEn','نام سایت (انگلیسی)'],['tagline','شعار کوتاه'],['heroTitle','عنوان بزرگ صفحه اول'],['heroText','متن صفحه اول','ta'],['heroImage','عکس بنر صفحه اول','img'],['ownerName','نام کامل سازنده'],['ownerTitle','عنوان / سمت'],['ownerBio','درباره سازنده','ta'],['ownerPhoto','عکس سازنده','img'],['whatsapp','شماره واتساپ (با کد کشور، مثلاً 93791234567)'],['phone','شماره تماس'],['email','ایمیل'],['telegram','لینک تلگرام'],['facebook','لینک فیسبوک'],['address','آدرس']];
+function setTab(){var s=D.settings,B=$('#body');B.innerHTML='<div class="box">'+SF.map(function(f){var v=esc(s[f[0]]);return'<label>'+f[1]+'</label>'+(f[2]=='ta'?'<textarea id="s_'+f[0]+'">'+v+'</textarea>':f[2]=='img'?'<div style="display:flex;gap:6px"><input dir="ltr" id="s_'+f[0]+'" value="'+v+'"><button class="btn ghost sm" data-si="'+f[0]+'">بارگذاری</button></div>':'<input id="s_'+f[0]+'" value="'+v+'">')}).join('')+'<button class="btn" id="ss" style="margin-top:14px">ذخیره تنظیمات</button></div>';
+[].forEach.call(B.querySelectorAll('[data-si]'),function(b){b.onclick=function(){pick('image/*',function(f){upload(f,'media').then(function(p){$('#s_'+b.dataset.si).value=p})})}});
+$('#ss').onclick=function(){SF.forEach(function(f){s[f[0]]=$('#s_'+f[0]).value});save('edit settings')}}
+function bakTab(){$('#body').innerHTML='<div class="box"><h3 style="margin-top:0">پشتیبان‌گیری</h3><p class="muted">یک نسخه از تمام اطلاعات سایت را دانلود کنید. هر ذخیره در GitHub هم به صورت خودکار در تاریخچه (History) نگه داشته می‌شود.</p><button class="btn" id="ex">دانلود پشتیبان (site.json)</button> <button class="btn ghost" id="im">بازگردانی از فایل پشتیبان</button></div>';
+$('#ex').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='site-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+$('#im').onclick=function(){pick('.json',function(f){f.text().then(function(t){var j=JSON.parse(t);if(!j.settings||!j.apps)return toast('فایل معتبر نیست');if(confirm('تمام اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){D=j;save('restore backup').then(draw)}})})}}
+if(CFG.token){load().then(draw).catch(login)}else login();
+</script>
+</body>
+</html>
