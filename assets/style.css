@@ -79,3 +79,30 @@ body{min-height:100vh;display:flex;flex-direction:column}main#app{flex:1;width:1
 .docs{display:flex;flex-direction:column;gap:8px}.doc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}.doc b{display:block;font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc small{color:var(--muted);font-size:12px}.pi.pdf{color:#dc2626}
 .btn.sm2{height:36px;padding:0 12px;font-size:13px}
 .doc b{white-space:normal;overflow:visible}
+
+/* ===== v4: زبان‌ها، چپ‌به‌راست، لینک‌ها، پیش‌نمایش ===== */
+.lgbox{position:relative}
+.lgbtn{width:auto!important;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600}
+.lgbtn svg{width:18px;height:18px;flex:none}
+.lgm{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0003;padding:6px;z-index:70}
+.lgm.open{display:block}
+.lgm button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--fg);font:inherit;font-size:14px;padding:9px 12px;border-radius:8px;cursor:pointer}
+.lgm button:hover{background:var(--bg2,#0000000d)}
+.lgm button.on{background:var(--pri);color:#fff;font-weight:700}
+.socs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.soc{width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.soc svg{width:18px;height:18px}.soc:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
+.lnks{display:flex;flex-wrap:wrap;gap:8px}.lnks .btn svg{width:16px;height:16px}
+.cv{word-break:break-all}
+.pvb{position:sticky;top:0;z-index:80;background:#b45309;color:#fff;font-size:13px;font-weight:600;display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 12px;flex-wrap:wrap;text-align:center}
+.pvb a{color:#fff;text-decoration:underline}
+/* انگلیسی: همه چیز چپ‌به‌راست */
+[dir=ltr] .hero:after{background:linear-gradient(90deg,#06101fee 0%,#06101fb3 45%,#06101f00 85%)}
+[dir=ltr] .hero .glow{left:auto;right:-80px}
+[dir=ltr] .fab{left:auto;right:18px}
+[dir=ltr] .mtag{left:auto;right:12px}
+[dir=ltr] body{letter-spacing:0}
+@media(max-width:820px){[dir=ltr] .hero:after{background:linear-gradient(180deg,#06101fcc,#06101fee)}}
+@media(max-width:420px){.lgbtn span{display:none}.lgbtn{padding:0!important;width:40px!important;justify-content:center}}
+/* هر متن، جهت خودش را از حرف اولش می‌گیرد (دری راست‌به‌چپ، انگلیسی چپ‌به‌راست) */
+.pre,.hero h1,.hero p,.badge,.card p,.card h3,.det-hd h1,.det-hd .muted,.fl li,.plan strong,.plan .muted,.about h1,.about .muted,.ftr-in div,.tag{unicode-bidi:plaintext}
