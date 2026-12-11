@@ -79,36 +79,6 @@
         }
       ],
       "guide": ""
-    },
-    {
-      "id": "shop-manager",
-      "name": "مدیریت فروشگاه",
-      "type": "app",
-      "category": "business",
-      "featured": false,
-      "visible": true,
-      "version": "1.0.0",
-      "size": "15 MB",
-      "updated": "2026-12-01",
-      "icon": "media/icon-shop.jpg",
-      "tagline": "فروش، خرید، موجودی و حساب مشتریان برای دکان‌ها و فروشگاه‌ها.",
-      "description": "نرم‌افزار ساده و سریع برای مدیریت دکان و فروشگاه.",
-      "features": [
-        "فروش و خرید",
-        "موجودی اجناس",
-        "حساب مشتریان",
-        "گزارش‌ها"
-      ],
-      "screenshots": [],
-      "downloads": [
-        {
-          "platform": "android",
-          "url": "",
-          "label": "اندروید (APK)"
-        }
-      ],
-      "plans": [],
-      "guide": ""
     }
   ]
 }
