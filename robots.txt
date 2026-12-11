@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://sayedkazemhashemi.github.io/sitemap.xml
+Sitemap: https://sadatapps.github.io/sitemap.xml
