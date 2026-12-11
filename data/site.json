@@ -31,54 +31,5 @@
       "name": "بازی‌ها"
     }
   ],
-  "apps": [
-    {
-      "id": "pharmacy",
-      "name": "مدیریت دواخانه",
-      "type": "app",
-      "category": "business",
-      "featured": true,
-      "visible": true,
-      "version": "1.0.0",
-      "size": "22 MB",
-      "updated": "2026-12-01",
-      "icon": "media/icon-pharmacy.jpg",
-      "tagline": "فروش، موجودی ادویه، تاریخ انقضا و حساب‌ها برای دواخانه‌ها.",
-      "description": "نرم‌افزار مدیریت دواخانه با ثبت ادویه، کنترل تاریخ انقضا، فروش سریع، بل فروش و گزارش مفاد.",
-      "features": [
-        "ثبت و جستجوی سریع ادویه",
-        "هشدار تاریخ انقضا",
-        "بل فروش",
-        "گزارش مفاد و موجودی"
-      ],
-      "screenshots": [
-        "media/shot-pharmacy-1.jpg"
-      ],
-      "downloads": [
-        {
-          "platform": "windows",
-          "url": "",
-          "label": "ویندوز"
-        },
-        {
-          "platform": "android",
-          "url": "",
-          "label": "اندروید (APK)"
-        }
-      ],
-      "plans": [
-        {
-          "name": "رایگان",
-          "price": "رایگان",
-          "features": "امکانات پایه"
-        },
-        {
-          "name": "پریمیوم",
-          "price": "تماس بگیرید",
-          "features": "تمام امکانات"
-        }
-      ],
-      "guide": ""
-    }
-  ]
+  "apps": []
 }
