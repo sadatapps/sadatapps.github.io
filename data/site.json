@@ -1,0 +1,96 @@
+{
+  "settings": {
+    "siteName": "سید کاظم هاشمی",
+    "siteNameEn": "Sayed Kazem Hashemi",
+    "tagline": "مرکز رسمی دانلود برنامه‌ها، نرم‌افزارها و بازی‌ها",
+    "heroTitle": "برنامه‌ها و بازی‌های رسمی سید کاظم هاشمی",
+    "heroText": "دانلود مستقیم و امن برنامه‌های اندروید، ویندوز و آی‌او‌اس؛ نرم‌افزارهای مدیریت تانک تیل، دواخانه و فروشگاه با پشتیبانی واتساپ.",
+    "heroImage": "media/hero.jpg",
+    "ownerName": "سید کاظم هاشمی",
+    "ownerTitle": "برنامه‌نویس و سازنده نرم‌افزار",
+    "ownerBio": "سازنده نرم‌افزارهای کاربردی برای کسب‌وکارهای افغانستان. فعال‌سازی نسخه پرو و پریمیوم و پشتیبانی از طریق واتساپ و تماس.",
+    "ownerPhoto": "",
+    "whatsapp": "93700000000",
+    "phone": "+93 700 000 000",
+    "email": "",
+    "telegram": "",
+    "facebook": "",
+    "address": "مزار شریف، بلخ، افغانستان"
+  },
+  "categories": [
+    {"id": "business", "name": "نرم‌افزار کسب‌وکار"},
+    {"id": "mobile", "name": "برنامه موبایل"},
+    {"id": "games", "name": "بازی‌ها"}
+  ],
+  "apps": [
+    {
+      "id": "tank-manager",
+      "name": "مدیریت تانک تیل",
+      "type": "app",
+      "category": "business",
+      "featured": true,
+      "visible": true,
+      "version": "1.0.0",
+      "size": "18 MB",
+      "updated": "2026-12-01",
+      "icon": "media/icon-fuel.jpg",
+      "tagline": "ثبت فروش، موجودی تانک‌ها، حساب مشتریان و گزارش روزانه تانک تیل.",
+      "description": "نرم‌افزار کامل مدیریت تانک تیل (پمپ بنزین و دیزل). ثبت فروش روزانه، کنترل موجودی هر تانک، حساب قرض مشتریان، مصارف و گزارش‌های روزانه و ماهانه.",
+      "features": ["ثبت فروش روزانه هر پمپ", "کنترل موجودی تانک‌ها", "حساب قرض مشتریان", "گزارش روزانه و ماهانه", "کار بدون انترنت"],
+      "screenshots": ["media/shot-fuel-1.jpg", "media/shot-fuel-2.jpg"],
+      "downloads": [
+        {"platform": "android", "url": "", "label": "اندروید (APK)"},
+        {"platform": "windows", "url": "", "label": "ویندوز"}
+      ],
+      "plans": [
+        {"name": "رایگان", "price": "رایگان", "features": "امکانات پایه"},
+        {"name": "پرو", "price": "۳۵۰۰ افغانی / سالانه", "features": "تمام امکانات\nپشتیبانی واتساپ"}
+      ],
+      "guide": "۱. فایل را دانلود و نصب کنید.\n۲. برنامه را باز کنید و تانک‌های خود را تعریف کنید.\n۳. برای نسخه پرو در واتساپ پیام دهید."
+    },
+    {
+      "id": "pharmacy",
+      "name": "مدیریت دواخانه",
+      "type": "app",
+      "category": "business",
+      "featured": true,
+      "visible": true,
+      "version": "1.0.0",
+      "size": "22 MB",
+      "updated": "2026-12-01",
+      "icon": "media/icon-pharmacy.jpg",
+      "tagline": "فروش، موجودی ادویه، تاریخ انقضا و حساب‌ها برای دواخانه‌ها.",
+      "description": "نرم‌افزار مدیریت دواخانه با ثبت ادویه، کنترل تاریخ انقضا، فروش سریع، بل فروش و گزارش مفاد.",
+      "features": ["ثبت و جستجوی سریع ادویه", "هشدار تاریخ انقضا", "بل فروش", "گزارش مفاد و موجودی"],
+      "screenshots": ["media/shot-pharmacy-1.jpg"],
+      "downloads": [
+        {"platform": "windows", "url": "", "label": "ویندوز"},
+        {"platform": "android", "url": "", "label": "اندروید (APK)"}
+      ],
+      "plans": [
+        {"name": "رایگان", "price": "رایگان", "features": "امکانات پایه"},
+        {"name": "پریمیوم", "price": "تماس بگیرید", "features": "تمام امکانات"}
+      ],
+      "guide": ""
+    },
+    {
+      "id": "shop-manager",
+      "name": "مدیریت فروشگاه",
+      "type": "app",
+      "category": "business",
+      "featured": false,
+      "visible": true,
+      "version": "1.0.0",
+      "size": "15 MB",
+      "updated": "2026-12-01",
+      "icon": "media/icon-shop.jpg",
+      "tagline": "فروش، خرید، موجودی و حساب مشتریان برای دکان‌ها و فروشگاه‌ها.",
+      "description": "نرم‌افزار ساده و سریع برای مدیریت دکان و فروشگاه.",
+      "features": ["فروش و خرید", "موجودی اجناس", "حساب مشتریان", "گزارش‌ها"],
+      "screenshots": [],
+      "downloads": [{"platform": "android", "url": "", "label": "اندروید (APK)"}],
+      "plans": [],
+      "guide": ""
+    }
+  ]
+}

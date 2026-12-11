@@ -1,0 +1,50 @@
+(function(){
+var D=null, $=function(s){return document.querySelector(s)}, M=$('#app');
+var PL={android:'اندروید (APK)',windows:'ویندوز',ios:'آی‌او‌اس',mac:'مک',linux:'لینوکس',web:'نسخه وب'};
+var PI={android:'🤖',windows:'🪟',ios:'',mac:'',linux:'🐧',web:'🌐'};
+var TY={app:'برنامه',software:'نرم‌افزار',game:'بازی'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fa(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})}
+function wa(t){var n=String(D.settings.whatsapp||'').replace(/[۰-۹]/g,function(c){return'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/\D/g,'');if(n.indexOf('00')==0)n=n.slice(2);else if(n[0]=='0')n='93'+n.slice(1);return'https://wa.me/'+n+(t?'?text='+encodeURIComponent(t):'')}
+function apps(){return D.apps.filter(function(a){return a.visible!==false})}
+function cat(id){var c=D.categories.find(function(x){return x.id==id});return c?c.name:''}
+function card(a){return '<a class="card" href="#/app/'+esc(a.id)+'"><div class="top"><img class="ic" loading="lazy" src="'+esc(a.icon||'favicon.svg')+'" alt=""><div><h3>'+esc(a.name)+'</h3><span class="tag">'+esc(TY[a.type]||'برنامه')+'</span> '+(a.featured?'<span class="tag acc">پیشنهاد ما</span>':'')+'</div></div><p>'+esc(a.tagline)+'</p><div class="muted" style="font-size:13px;margin-top:8px">'+(a.downloads||[]).map(function(d){return esc(PL[d.platform]||d.platform)}).join(' · ')+'</div></a>'}
+function home(){var s=D.settings,f=apps().filter(function(a){return a.featured}),all=apps(),g=all.filter(function(a){return a.type=='game'});
+M.innerHTML='<section class="hero">'+(s.heroImage?'<img src="'+esc(s.heroImage)+'" alt="">':'')+'<div class="in"><h1>'+esc(s.heroTitle)+'</h1><p>'+esc(s.heroText)+'</p><form class="search" id="hs"><input id="hq" placeholder="جستجوی برنامه، نرم‌افزار یا بازی…"><button class="btn">جستجو</button></form></div></section>'+
+'<div class="feats"><div class="feat"><b>دانلود رسمی و امن</b><span class="muted">همه فایل‌ها مستقیماً از سازنده منتشر می‌شوند.</span></div><div class="feat"><b>سریع و سبک</b><span class="muted">سایت در تمام ولایات با انترنت عادی باز می‌شود.</span></div><div class="feat"><b>پشتیبانی مستقیم</b><span class="muted">فعال‌سازی و پشتیبانی از طریق واتساپ و تماس.</span></div></div>'+
+(f.length?'<h2 class="sec">برنامه‌های ویژه <a href="#/list/all">مشاهده همه</a></h2><div class="grid">'+f.map(card).join('')+'</div>':'')+
+'<h2 class="sec">تازه‌ترین برنامه‌ها <a href="#/list/all">مشاهده همه</a></h2><div class="grid">'+(all.length?all.slice().reverse().slice(0,9).map(card).join(''):'<p class="muted">هنوز برنامه‌ای اضافه نشده است</p>')+'</div>'+
+(g.length?'<h2 class="sec">بازی‌ها <a href="#/list/game">مشاهده همه</a></h2><div class="grid">'+g.map(card).join('')+'</div>':'');
+$('#hs').onsubmit=function(e){e.preventDefault();location.hash='#/list/all?q='+encodeURIComponent($('#hq').value)}}
+function list(type,q){var st={type:type||'all',cat:'',q:q||''};
+M.innerHTML='<h2 class="sec" style="margin-top:28px">'+(type=='game'?'بازی‌ها':type=='app'?'برنامه‌ها و نرم‌افزارها':'همه برنامه‌ها')+'</h2><div class="search" style="border:1px solid var(--line)"><input id="lq" placeholder="جستجو در نام، توضیحات و امکانات…" value="'+esc(st.q)+'"></div><div class="chips" id="ch"></div><div class="grid" id="lg"></div>';
+function chips(){var h='<button class="chip'+(st.cat==''?' on':'')+'" data-c="">همه</button>'+D.categories.map(function(c){return'<button class="chip'+(st.cat==c.id?' on':'')+'" data-c="'+esc(c.id)+'">'+esc(c.name)+'</button>'}).join('');$('#ch').innerHTML=h;
+[].forEach.call(document.querySelectorAll('#ch .chip'),function(b){b.onclick=function(){st.cat=b.dataset.c;chips();draw()}})}
+function draw(){var k=st.q.trim().toLowerCase(),r=apps().filter(function(a){if(st.type=='game'&&a.type!='game')return false;if(st.type=='app'&&a.type=='game')return false;if(st.cat&&a.category!=st.cat)return false;if(k){var t=(a.name+' '+a.tagline+' '+a.description+' '+(a.features||[]).join(' ')).toLowerCase();return t.indexOf(k)>-1}return true});
+$('#lg').innerHTML=r.length?r.map(card).join(''):'<div class="box center" style="grid-column:1/-1"><b>نتیجه‌ای پیدا نشد</b><p class="muted">کلمه دیگری را جستجو کنید یا فیلترها را پاک کنید.</p></div>'}
+$('#lq').oninput=function(e){st.q=e.target.value;draw()};chips();draw()}
+function detail(id){var a=D.apps.find(function(x){return x.id==id});if(!a){M.innerHTML='<div class="box center pad" style="margin-top:30px"><h2>برنامه پیدا نشد</h2><p class="muted">ممکن است این برنامه حذف شده باشد.</p><a class="btn" href="#/">بازگشت به خانه</a></div>';return}
+document.title=a.name+' | '+D.settings.siteName;
+var dl=(a.downloads||[]).map(function(d){return d.url?'<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener" download>⬇ دانلود برای '+esc(d.label||PL[d.platform])+'</a>':'<span class="btn ghost dis">'+esc(d.label||PL[d.platform])+' — به زودی</span>'}).join('')||'<p class="muted">لینک دانلود به زودی اضافه می‌شود.</p>';
+M.innerHTML='<div class="det"><div><div class="box det-hd"><img src="'+esc(a.icon||'favicon.svg')+'" alt=""><div><h1>'+esc(a.name)+'</h1><div class="muted">'+esc(a.tagline)+'</div><span class="tag">'+esc(TY[a.type]||'برنامه')+'</span> '+(cat(a.category)?'<span class="tag">'+esc(cat(a.category))+'</span>':'')+'</div></div>'+
+((a.screenshots||[]).length?'<div class="box"><h3 style="margin-top:0">تصاویر پیش‌نمایش</h3><div class="shots">'+a.screenshots.map(function(s){return'<img loading="lazy" src="'+esc(s)+'" alt="">'}).join('')+'</div></div>':'')+
+'<div class="box"><h3 style="margin-top:0">معرفی</h3><p class="pre">'+esc(a.description)+'</p>'+((a.features||[]).length?'<h3>امکانات اصلی</h3><ul class="fl">'+a.features.map(function(f){return'<li>'+esc(f)+'</li>'}).join('')+'</ul>':'')+'</div>'+
+(a.guide?'<div class="box"><h3 style="margin-top:0">راهنمای نصب و استفاده</h3><p class="pre">'+esc(a.guide)+'</p></div>':'')+
+'</div><aside><div class="box"><h3 style="margin-top:0">دانلود</h3><div class="dl">'+dl+'</div><div class="meta" style="margin-top:14px"><div><span>نسخه</span>'+esc(fa(a.version||'-'))+'</div><div><span>حجم</span>'+esc(a.size||'-')+'</div><div><span>به‌روزرسانی</span>'+esc(fa(a.updated||'-'))+'</div><div><span>سازنده</span>'+esc(D.settings.ownerName)+'</div></div></div>'+
+((a.plans||[]).length?'<div class="box"><h3 style="margin-top:0">نسخه‌ها و فعال‌سازی</h3><div class="plans">'+a.plans.map(function(p,i){return'<div class="plan"><div style="display:flex;justify-content:space-between"><strong>'+esc(p.name)+'</strong><b>'+esc(p.price)+'</b></div><div class="muted pre" style="font-size:13px">'+esc(p.features)+'</div>'+(i>0?'<a class="btn wa" style="width:100%;margin-top:8px;height:36px" target="_blank" rel="noopener" href="'+wa('سلام، درخواست فعال‌سازی نسخه «'+p.name+'» برنامه «'+a.name+'» را دارم.')+'">درخواست فعال‌سازی در واتساپ</a>':'')+'</div>'}).join('')+'</div></div>':'')+
+'<div class="box"><h3 style="margin-top:0">سوال دارید؟</h3><a class="btn wa" style="width:100%" target="_blank" rel="noopener" href="'+wa('سلام، درباره برنامه «'+a.name+'» سوال دارم.')+'">پیام در واتساپ</a></div></aside></div>';
+[].forEach.call(document.querySelectorAll('.shots img'),function(i){i.onclick=function(){var l=document.createElement('div');l.className='lb';l.innerHTML='<img src="'+i.src+'">';l.onclick=function(){l.remove()};document.body.appendChild(l)}})}
+function about(){var s=D.settings;M.innerHTML='<div class="box" style="margin-top:28px"><div class="about"><div class="ph">'+(s.ownerPhoto?'<img src="'+esc(s.ownerPhoto)+'" alt="">':'س‌ک')+'</div><div><h1 style="margin:0">'+esc(s.ownerName)+'</h1><div class="muted">'+esc(s.ownerTitle)+'</div><p class="pre">'+esc(s.ownerBio)+'</p></div></div></div><div class="box"><h3 style="margin-top:0">راه‌های تماس</h3><div class="meta">'+
+(s.whatsapp?'<div><span>واتساپ</span><a href="'+wa('سلام')+'" target="_blank" dir="ltr">'+esc(s.whatsapp)+'</a></div>':'')+(s.phone?'<div><span>تلفن</span><a href="tel:'+esc(s.phone)+'" dir="ltr">'+esc(s.phone)+'</a></div>':'')+(s.email?'<div><span>ایمیل</span><a href="mailto:'+esc(s.email)+'">'+esc(s.email)+'</a></div>':'')+(s.telegram?'<div><span>تلگرام</span><a href="'+esc(s.telegram)+'" target="_blank">'+esc(s.telegram)+'</a></div>':'')+(s.facebook?'<div><span>فیسبوک</span><a href="'+esc(s.facebook)+'" target="_blank">'+esc(s.facebook)+'</a></div>':'')+(s.address?'<div><span>آدرس</span>'+esc(s.address)+'</div>':'')+'</div></div>'}
+function route(){var h=location.hash.slice(1)||'/',q='',i=h.indexOf('?q=');if(i>-1){q=decodeURIComponent(h.slice(i+3));h=h.slice(0,i)}var p=h.split('/');
+document.title=D.settings.siteName+' | '+D.settings.siteNameEn;$('#nav').classList.remove('open');
+[].forEach.call(document.querySelectorAll('.nav a'),function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+h)});
+if(p[1]=='app')detail(decodeURIComponent(p[2]));else if(p[1]=='list')list(p[2],q);else if(p[1]=='about')about();else home();window.scrollTo(0,0)}
+function shell(){var s=D.settings;$('#bName').textContent=s.siteName;$('#bEn').textContent=s.siteNameEn;$('#hdrWa').href=wa('سلام، از سایت '+s.siteName+' پیام می‌دهم.');
+$('#ftr').innerHTML='<div><b style="color:var(--fg)">'+esc(s.siteName)+'</b><br>'+esc(s.tagline)+'</div><div>© '+fa(new Date().getFullYear())+' '+esc(s.ownerName)+' — تمام حقوق محفوظ است.</div>';
+if(s.whatsapp){var f=document.createElement('a');f.className='fab';f.href=wa('سلام');f.target='_blank';f.rel='noopener';f.title='واتساپ';f.textContent='✆';document.body.appendChild(f)}}
+var th=localStorage.getItem('theme');if(th=='dark')document.documentElement.classList.add('dark');
+$('#themeBtn').onclick=function(){var d=document.documentElement.classList.toggle('dark');localStorage.setItem('theme',d?'dark':'light')};
+$('#menuBtn').onclick=function(){$('#nav').classList.toggle('open')};
+fetch('data/site.json?v='+Date.now()).then(function(r){return r.json()}).then(function(j){D=j;shell();route();window.onhashchange=route}).catch(function(){M.innerHTML='<p class="center pad">خطا در بارگذاری اطلاعات سایت.</p>'});
+})();
