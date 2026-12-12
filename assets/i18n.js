@@ -7,7 +7,7 @@ window.LANGS={
  en:{name:'English',dir:'ltr',code:'en',digits:0}
 };
 window.I18N={
-fa:{home:'خانه',apps:'برنامه‌ها',games:'بازی‌ها',about:'درباره ما',whatsapp:'واتساپ',theme:'حالت شب و روز',language:'زبان',
+fa:{admin:'ورود مدیر',home:'خانه',apps:'برنامه‌ها',games:'بازی‌ها',about:'درباره ما',whatsapp:'واتساپ',theme:'حالت شب و روز',language:'زبان',
 search_ph:'جستجوی برنامه، نرم‌افزار یا بازی…',search:'جستجو',view_apps:'مشاهده برنامه‌ها',stat_app:'برنامه',stat_game:'بازی',free:'رایگان',download_word:'دانلود',direct:'مستقیم',wa_support:'پشتیبانی واتساپ',
 f1t:'دانلود رسمی و امن',f1d:'همه فایل‌ها مستقیماً از سازنده منتشر می‌شوند.',f2t:'گوشی و کمپیوتر',f2d:'نسخه اندروید و ویندوز هر برنامه در یک صفحه.',f3t:'پشتیبانی مستقیم',f3d:'فعال‌سازی و پشتیبانی از طریق واتساپ و تماس.',
 featured:'برنامه‌های ویژه',apps_sec:'برنامه‌ها و نرم‌افزارها',games_sec:'بازی‌ها',see_all:'مشاهده همه',soon:'به زودی',soon_d:'برنامه‌ها و بازی‌های جدید به زودی اینجا اضافه می‌شوند.',
@@ -27,7 +27,7 @@ wa_hello:'سلام',wa_site:'سلام، از سایت {s} پیام می‌دهم
 p_android:'اندروید',p_windows:'ویندوز',p_ios:'آیفون',p_mac:'مک',p_linux:'لینوکس',p_web:'وب',
 l_android:'اندروید (APK)',l_windows:'ویندوز (EXE)',l_ios:'آیفون (iOS)',l_mac:'مک',l_linux:'لینوکس',l_web:'نسخه وب'},
 
-ps:{home:'کور',apps:'پروګرامونه',games:'لوبې',about:'زموږ په اړه',whatsapp:'واټساپ',theme:'د شپې او ورځې حالت',language:'ژبه',
+ps:{admin:'د مدیر ننوتل',home:'کور',apps:'پروګرامونه',games:'لوبې',about:'زموږ په اړه',whatsapp:'واټساپ',theme:'د شپې او ورځې حالت',language:'ژبه',
 search_ph:'پروګرام، سافټویر یا لوبه ولټوئ…',search:'لټون',view_apps:'پروګرامونه وګورئ',stat_app:'پروګرام',stat_game:'لوبه',free:'وړیا',download_word:'ډاونلوډ',direct:'مستقیم',wa_support:'د واټساپ ملاتړ',
 f1t:'رسمي او خوندي ډاونلوډ',f1d:'ټول فایلونه په مستقیم ډول د جوړوونکي له خوا خپرېږي.',f2t:'موبایل او کمپیوټر',f2d:'د هر پروګرام اندروید او وینډوز نسخه په یوه پاڼه کې.',f3t:'مستقیم ملاتړ',f3d:'فعالول او ملاتړ د واټساپ او تلیفون له لارې.',
 featured:'ځانګړي پروګرامونه',apps_sec:'پروګرامونه او سافټویرونه',games_sec:'لوبې',see_all:'ټول وګورئ',soon:'ډېر ژر',soon_d:'نوي پروګرامونه او لوبې به ډېر ژر دلته اضافه شي.',
@@ -47,7 +47,7 @@ wa_hello:'سلام',wa_site:'سلام، د {s} له سایټ نه پیغام د�
 p_android:'اندروید',p_windows:'وینډوز',p_ios:'آیفون',p_mac:'مک',p_linux:'لینکس',p_web:'وېب',
 l_android:'اندروید (APK)',l_windows:'وینډوز (EXE)',l_ios:'آیفون (iOS)',l_mac:'مک',l_linux:'لینکس',l_web:'وېب نسخه'},
 
-uz:{home:'باش صحیفه',apps:'دستورلر',games:'اوینلر',about:'بیز حقیمیزده',whatsapp:'واتساپ',theme:'کېچه و کوندوز حالتی',language:'تیل',
+uz:{admin:'مدیر کیریشی',home:'باش صحیفه',apps:'دستورلر',games:'اوینلر',about:'بیز حقیمیزده',whatsapp:'واتساپ',theme:'کېچه و کوندوز حالتی',language:'تیل',
 search_ph:'دستور یاکی اوین ایزلنگ…',search:'ایزلش',view_apps:'دستورلرنی کوریش',stat_app:'دستور',stat_game:'اوین',free:'بېپول',download_word:'یوکلب آلیش',direct:'توغریدن-توغری',wa_support:'واتساپ آرقلی یاردم',
 f1t:'رسمی و خوفسیز یوکلش',f1d:'باریچه فایللر توغریدن-توغری یرتووچی تامانیدن تارقتیله‌دی.',f2t:'تیلیفون و کمپیوتر',f2d:'هر بیر دستورنینگ اندروید و ویندوز نسخه‌سی بیر صحیفه‌ده.',f3t:'توغریدن-توغری یاردم',f3d:'فعال‌لشتیریش و یاردم واتساپ و تیلیفون آرقلی.',
 featured:'تنله‌نگن دستورلر',apps_sec:'دستورلر و برنامه‌لر',games_sec:'اوینلر',see_all:'باریچه‌سینی کوریش',soon:'تېز اورده',soon_d:'یانگی دستورلر و اوینلر تېز اورده شو یرگه قوشیله‌دی.',
@@ -67,7 +67,7 @@ wa_hello:'سلام',wa_site:'سلام، {s} سایتیدن یازیاپمن.',wa
 p_android:'اندروید',p_windows:'ویندوز',p_ios:'آیفون',p_mac:'مک',p_linux:'لینوکس',p_web:'وېب',
 l_android:'اندروید (APK)',l_windows:'ویندوز (EXE)',l_ios:'آیفون (iOS)',l_mac:'مک',l_linux:'لینوکس',l_web:'وېب نسخه‌سی'},
 
-tk:{home:'باش صحیفه',apps:'پروگراملر',games:'اویونلر',about:'بیز بارادا',whatsapp:'واتساپ',theme:'گیجه و گوندیز حالتی',language:'دیل',
+tk:{admin:'مدیر گیریشی',home:'باش صحیفه',apps:'پروگراملر',games:'اویونلر',about:'بیز بارادا',whatsapp:'واتساپ',theme:'گیجه و گوندیز حالتی',language:'دیل',
 search_ph:'پروگرام یا اویون گوزلنگ…',search:'گوزلگ',view_apps:'پروگراملری گورمک',stat_app:'پروگرام',stat_game:'اویون',free:'موگت',download_word:'یوکلمک',direct:'گونی',wa_support:'واتساپ کومگی',
 f1t:'رسمی و هوپسوز یوکلمک',f1d:'اهلی فایللار گونی دوره‌دیجی طرفیندن چاپ ادیلیار.',f2t:'تیلیفون و کمپیوتر',f2d:'هر پروگرامینگ اندروید و ویندوز نسخه‌سی بیر صحیفه‌ده.',f3t:'گونی کومک',f3d:'ایشجیلیندیرمک و کومک واتساپ و تیلیفون آرقالی.',
 featured:'سایلانان پروگراملر',apps_sec:'پروگراملر',games_sec:'اویونلر',see_all:'اهلیسینی گورمک',soon:'یاقین واقتدا',soon_d:'تازه پروگراملر و اویونلر یاقین واقتدا شو یره گوشولار.',
@@ -87,7 +87,7 @@ wa_hello:'سلام',wa_site:'سلام، {s} سایتیندان یازیارین.
 p_android:'اندروید',p_windows:'ویندوز',p_ios:'آیفون',p_mac:'مک',p_linux:'لینوکس',p_web:'وېب',
 l_android:'اندروید (APK)',l_windows:'ویندوز (EXE)',l_ios:'آیفون (iOS)',l_mac:'مک',l_linux:'لینوکس',l_web:'وېب نسخه‌سی'},
 
-en:{home:'Home',apps:'Apps',games:'Games',about:'About',whatsapp:'WhatsApp',theme:'Dark / light mode',language:'Language',
+en:{admin:'Admin login',home:'Home',apps:'Apps',games:'Games',about:'About',whatsapp:'WhatsApp',theme:'Dark / light mode',language:'Language',
 search_ph:'Search apps, software or games…',search:'Search',view_apps:'Browse apps',stat_app:'Apps',stat_game:'Games',free:'Free',download_word:'Download',direct:'Direct',wa_support:'WhatsApp support',
 f1t:'Official & safe downloads',f1d:'Every file is published directly by the developer.',f2t:'Phone & computer',f2d:'Android and Windows versions of each app on one page.',f3t:'Direct support',f3d:'Activation and support via WhatsApp and phone.',
 featured:'Featured apps',apps_sec:'Apps & software',games_sec:'Games',see_all:'See all',soon:'Coming soon',soon_d:'New apps and games will be added here soon.',
@@ -107,3 +107,24 @@ wa_hello:'Hello',wa_site:'Hello, I am messaging from the {s} website.',wa_act:'H
 p_android:'Android',p_windows:'Windows',p_ios:'iPhone',p_mac:'Mac',p_linux:'Linux',p_web:'Web',
 l_android:'Android (APK)',l_windows:'Windows (EXE)',l_ios:'iPhone (iOS)',l_mac:'Mac',l_linux:'Linux',l_web:'Web version'}
 };
+/* v5: شعار، درباره ما، تشخیص دستگاه */
+Object.assign(I18N.fa,{slogan:'ساده در استفاده، دقیق در حساب، همیشه در کنار شما',dev_you:'دستگاه شما',dev_phone:'گوشی',dev_pc:'کمپیوتر',dev_tablet:'تبلت',mine:'مناسب دستگاه من',for_you:'{n} مورد برای دستگاه شما',no_os:'این برنامه هنوز برای {o} نسخه ندارد. می‌توانید با دکمه فرستادن، لینک را برای دستگاه دیگر خود بفرستید.',
+about_k:'درباره سازنده',thanks_t:'از اعتماد شما سپاسگزاریم',thanks_d:'از همه کسانی که برنامه‌های ما را دانلود می‌کنند، نظر و پیشنهاد می‌دهند و ما را به دوستان خود معرفی می‌کنند صمیمانه تشکر می‌کنیم. هر پیام شما به ما کمک می‌کند برنامه‌ها را بهتر و کامل‌تر بسازیم.',
+values:'چرا برنامه‌های ما؟',v1t:'دقت در حساب و کتاب',v1d:'ثبت فروش، موجودی، قرض و گزارش‌ها طوری ساخته شده که حساب شما همیشه روشن و دقیق باشد.',v2t:'ساخته‌شده برای بازار افغانستان',v2d:'به زبان خودتان و مطابق نیازهای واقعی دکان‌ها، دواخانه‌ها و تانک‌های تیل.',v3t:'پشتیبانی مستقیم',v3d:'برای نصب، فعال‌سازی و هر سوال، مستقیم با خود سازنده در واتساپ در تماس باشید.',v4t:'به‌روزرسانی منظم',v4d:'برنامه‌ها با پیشنهادهای شما همیشه بهتر و کامل‌تر می‌شوند.',
+st_plat:'سیستم پشتیبانی‌شده',st_lang:'زبان سایت',cta_t:'سوال یا پیشنهاد دارید؟',cta_d:'خوشحال می‌شویم صدای شما را بشنویم. پیام بدهید، در اسرع وقت جواب می‌دهیم.'});
+Object.assign(I18N.ps,{slogan:'په کارولو کې اسانه، په حساب کې دقیق، تل ستاسو تر څنګ',dev_you:'ستاسو وسیله',dev_phone:'موبایل',dev_pc:'کمپیوټر',dev_tablet:'ټابلیټ',mine:'زما وسیلې ته مناسب',for_you:'ستاسو وسیلې لپاره {n} توکي',no_os:'دا پروګرام لا د {o} لپاره نسخه نه لري. د لېږلو په تڼۍ لینک خپلې بلې وسیلې ته ولېږئ.',
+about_k:'د جوړوونکي په اړه',thanks_t:'ستاسو له باور څخه مننه',thanks_d:'له ټولو هغو کسانو څخه چې زموږ پروګرامونه ډاونلوډ کوي، نظر او وړاندیز راکوي او موږ خپلو ملګرو ته ور پېژني، له زړه مننه کوو. ستاسو هر پیغام موږ سره مرسته کوي چې پروګرامونه لا ښه جوړ کړو.',
+values:'ولې زموږ پروګرامونه؟',v1t:'په حساب کتاب کې دقت',v1d:'د پلور، موجودي، پور او راپورونو ثبت داسې جوړ شوی چې ستاسو حساب تل روښانه او دقیق وي.',v2t:'د افغانستان بازار لپاره جوړ شوی',v2d:'په خپله ژبه او د دوکانونو، درملتونونو او د تېلو ټانکونو د ریښتینو اړتیاوو سره سم.',v3t:'مستقیم ملاتړ',v3d:'د نصبولو، فعالولو او هرې پوښتنې لپاره په واټساپ کې له جوړوونکي سره مستقیم اړیکه ونیسئ.',v4t:'منظم تازه کول',v4d:'پروګرامونه ستاسو د وړاندیزونو سره تل ښه او بشپړ کېږي.',
+st_plat:'ملاتړ شوي سیسټمونه',st_lang:'د سایټ ژبې',cta_t:'پوښتنه یا وړاندیز لرئ؟',cta_d:'خوښ به شو چې ستاسو غږ واورو. پیغام راکړئ، ژر ځواب درکوو.'});
+Object.assign(I18N.uz,{slogan:'فایدلنیشده آسان، حسابده دقیق، دایم سیز بیلن',dev_you:'قورولمنگیز',dev_phone:'تیلیفون',dev_pc:'کمپیوتر',dev_tablet:'پلنشیت',mine:'قورولمم اوچون',for_you:'قورولمنگیز اوچون {n} تا',no_os:'بو دستورنینگ حاضرچه {o} اوچون نسخه‌سی یوق. یوبارش توگمه‌سی بیلن لینکنی باشقه قورولمنگیزگه یوبارینگ.',
+about_k:'یرتووچی حقیده',thanks_t:'اعتمادینگیز اوچون رحمت',thanks_d:'دستورلریمیزنی یوکلب آلگن، فکر و تکلیف بیلدیرگن و بیزنی دوستلریگه تنیشتیرگن باریچه‌گه چین یوره‌کدن رحمت ایته‌میز. هر بیر خبرینگیز دستورلرنی یخشیراق قیلیشگه یاردم بېره‌دی.',
+values:'نیمه اوچون بیزنینگ دستورلر؟',v1t:'حساب-کتابده دقت',v1d:'سوتوو، موجودلیک، قرض و حساباتلر حسابینگیز دایم آچیق و دقیق بولیشی اوچون یرتیلگن.',v2t:'افغانستان بازاری اوچون یرتیلگن',v2d:'اوز تیلینگیزده و دوکان، دارو خانه و یاقیلغی تنکلرینینگ حقیقی احتیاجلریگه موس.',v3t:'توغریدن-توغری یاردم',v3d:'اورنتیش، فعال‌لشتیریش و هر قنده‌ی سوال اوچون یرتووچی بیلن واتساپده توغریدن-توغری علاقه قیلینگ.',v4t:'منتظم یانگیلش',v4d:'دستورلر تکلیفلرینگیز بیلن دایم یخشیلنیب بارادی.',
+st_plat:'قوللب-قووتلنگن تیزیم',st_lang:'سایت تیللری',cta_t:'سوال یاکی تکلیفینگیز بارمی؟',cta_d:'فکرینگیزنی ایشیتیشدن خورسند بوله‌میز. خبر یوبارینگ، تېز جواب بېره‌میز.'});
+Object.assign(I18N.tk,{slogan:'اولانمقدا آسان، حسابدا دقیق، همیشه سیزینگ یانینگیزدا',dev_you:'انجامینگیز',dev_phone:'تیلیفون',dev_pc:'کمپیوتر',dev_tablet:'پلانشت',mine:'انجامیما لایق',for_you:'انجامینگیز اوچین {n} سانی',no_os:'بو پروگرامینگ هنوز {o} اوچین نسخه‌سی یوق. ایبرمک دوگمه‌سی بیلن لینکی باشقا انجامینگیزا ایبرینگ.',
+about_k:'دوره‌دیجی بارادا',thanks_t:'اینامینگیز اوچین ساغ بولونگ',thanks_d:'پروگراملاریمیزی یوکله‌ین، پیکیر و تکلیف بیرین و بیزی دوستلارینا تانیشدیران اهلی آدام‌لارا چین یوره‌کدن ساغ بولسون ایدیاریس. هر بیر خبرینگیز پروگراملاری گوویلاندیرماغا کومک ادیار.',
+values:'نه اوچین بیزینگ پروگراملاریمیز؟',v1t:'حساب-کتابدا دقت',v1d:'ساتیش، گالیندی، بورچ و حسابات‌لار حسابینگیز همیشه آیدینگ و دقیق بولار یالی دوره‌دیلدی.',v2t:'افغانستان بازاری اوچین دوره‌دیلدی',v2d:'اوز دیلینگیزده و دوکان، درمانخانه و یانغیچ تانکلارینینگ حقیقی زرورلیقلارینا لایق.',v3t:'گونی کومک',v3d:'گورنامق، ایشجیلیندیرمک و هر بیر سوراغ اوچین دوره‌دیجی بیلن واتساپدا گونی علاقه ساخلانگ.',v4t:'یزویگی تازه‌لنمه',v4d:'پروگراملار تکلیفلرینگیز بیلن همیشه گوویلانیار.',
+st_plat:'گولداو بریلیان اولگو',st_lang:'سایتینگ دیللری',cta_t:'سوراغینگیز یا-دا تکلیفینگیز بارمی؟',cta_d:'سسینگیزی اشیتمگه شاد بولاریس. خبر ایبرینگ، چالت جواب بریاریس.'});
+Object.assign(I18N.en,{slogan:'Simple to use, precise in every account, always by your side',dev_you:'Your device',dev_phone:'Phone',dev_pc:'Computer',dev_tablet:'Tablet',mine:'For my device',for_you:'{n} items for your device',no_os:'This app has no {o} version yet. Use the share button to send the link to your other device.',
+about_k:'About the developer',thanks_t:'Thank you for your trust',thanks_d:'A sincere thank-you to everyone who downloads our apps, shares feedback and recommends us to friends. Every message you send helps us build better, more complete software.',
+values:'Why our apps?',v1t:'Accurate bookkeeping',v1d:'Sales, stock, debts and reports are designed to keep your accounts clear and precise.',v2t:'Built for Afghanistan',v2d:'In your own language, shaped around the real needs of shops, pharmacies and fuel stations.',v3t:'Direct support',v3d:'For installation, activation or any question, talk directly with the developer on WhatsApp.',v4t:'Regular updates',v4d:'Our apps keep improving based on your suggestions.',
+st_plat:'Supported platforms',st_lang:'Site languages',cta_t:'Questions or suggestions?',cta_d:'We would love to hear from you. Send a message and we will reply as soon as possible.'});
