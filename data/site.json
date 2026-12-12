@@ -16,12 +16,54 @@
     "telegram": "",
     "facebook": "",
     "address": "مزار شریف، بلخ، افغانستان",
-    "tr": {},
+    "tr": {
+      "ps": {
+        "siteName": "سادات اپس",
+        "tagline": "د پروګرامونو او لوبو رسمي ډاونلوډ مرکز",
+        "heroTitle": "د سید کاظم هاشمي پروګرامونه او لوبې",
+        "heroText": "د سوداګرۍ، درملتون، د تېلو ټانک مدیریت پروګرامونه او لوبې — د اندروید او وینډوز رسمي نسخې، وړیا او مستقیم ډاونلوډ.",
+        "ownerName": "سید کاظم هاشمي",
+        "ownerTitle": "د سافټویر جوړوونکی"
+      },
+      "uz": {
+        "siteName": "سادات اپس",
+        "tagline": "دستورلر و اوینلرنی یوکلب آلیش رسمی مرکزی",
+        "heroTitle": "سید کاظم هاشمی دستورلری و اوینلری",
+        "heroText": "تجارت، دارو خانه، یاقیلغی تنکی بشقریش دستورلری و اوینلر — اندروید و ویندوز رسمی نسخه‌لری، بېپول و توغریدن-توغری.",
+        "ownerName": "سید کاظم هاشمی",
+        "ownerTitle": "دستور یرتووچی"
+      },
+      "tk": {
+        "siteName": "سادات اپس",
+        "tagline": "پروگراملری و اویونلری یوکلمگینگ رسمی مرکزی",
+        "heroTitle": "سید کاظم هاشمینینگ پروگراملری و اویونلری",
+        "heroText": "سوده، درمانخانه، یانغیچ تانکی دولاندیریش پروگراملری و اویونلر — اندروید و ویندوز رسمی نسخه‌لری، موگت و گونی.",
+        "ownerName": "سید کاظم هاشمی",
+        "ownerTitle": "پروگرام دوره‌دیجی"
+      },
+      "en": {
+        "siteName": "Sadat Apps",
+        "tagline": "Official apps & games download center",
+        "heroTitle": "Apps and games by Sayed Kazem Hashemi",
+        "heroText": "Download official Android and Windows versions of business software, pharmacy, fuel station management and games — free and direct.",
+        "ownerName": "Sayed Kazem Hashemi",
+        "ownerTitle": "Software developer"
+      }
+    },
     "youtube": "https://www.youtube.com/@sadatapps-g8i",
     "instagram": "",
     "tiktok": "",
     "website": "",
-    "links": []
+    "links": [],
+    "languages": [
+      "fa",
+      "ps",
+      "uz",
+      "tk",
+      "en"
+    ],
+    "defaultLang": "fa",
+    "i18n": {}
   },
   "categories": [
     {
