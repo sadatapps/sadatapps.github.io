@@ -15,20 +15,29 @@
     "email": "sayedkazem777@gmail.com",
     "telegram": "",
     "facebook": "",
-    "address": "مزار شریف، بلخ، افغانستان"
+    "address": "مزار شریف، بلخ، افغانستان",
+    "tr": {},
+    "youtube": "https://www.youtube.com/@sadatapps-g8i",
+    "instagram": "",
+    "tiktok": "",
+    "website": "",
+    "links": []
   },
   "categories": [
     {
       "id": "business",
-      "name": "نرم‌افزار کسب‌وکار"
+      "name": "نرم‌افزار کسب‌وکار",
+      "tr": {}
     },
     {
       "id": "mobile",
-      "name": "برنامه موبایل"
+      "name": "برنامه موبایل",
+      "tr": {}
     },
     {
       "id": "games",
-      "name": "بازی‌ها"
+      "name": "بازی‌ها",
+      "tr": {}
     }
   ],
   "apps": []
