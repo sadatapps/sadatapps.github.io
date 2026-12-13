@@ -313,6 +313,116 @@
         }
       ],
       "tr": {}
+    },
+    {
+      "id": "hamrahzeraat",
+      "name": "همراه زراعت",
+      "type": "software",
+      "category": "business",
+      "featured": false,
+      "visible": true,
+      "version": "1.3.2",
+      "size": "95.6 MB",
+      "updated": "2026-12-13",
+      "icon": "media/1797179284541-hamrah-zeraat-icon-512.png",
+      "tagline": "حساب کامل زمین، کشت، فروش، مصرف، کارگر، آب و گدام برای دهقان؛ بدون انترنت، روی اندروید و ویندوز.",
+      "description": "«همراه زراعت» برنامه‌ای برای دهقان، باغدار و صاحب زمین است. با آن زمین، کشت، فروش، خرید، مصرف، کارگر، نوبت آب و گدام خود را ثبت می‌کنید و فایدهٔ واقعی هر زمین و هر کشت را می‌بینید. برنامه بدون انترنت کار می‌کند و همه معلومات فقط در خود موبایل یا کمپیوتر شما می‌ماند.\n\nبرنامه به زبان‌های دری، پشتو و انگلیسی است و تقویم هجری شمسی دارد. واحدهای محلی مثل سیر مزار، سیر کابل، من و جریب را هم می‌شناسد. موبایل و کمپیوتر را با کد QR به هم وصل می‌کنید. با دستیار صوتی دری هم می‌توانید فروش و کارگر را با گفتن ثبت کنید. رهنمای کشت ۲۳ محصول و پیش‌بینی هوای ۷ روز هم در برنامه هست.\n\nنسخهٔ آزمایشی رایگان است و از هر بخش تا ۵ ثبت اجازه می‌دهد. برای نسخهٔ حرفه‌ای از طریق واتساپ تماس بگیرید: 0767695149 یا 0792003627.\nسازنده و طراح: سید کاظم هاشمی",
+      "features": [
+        "ثبت زمین‌ها (ملکی، اجاره‌ای، شریکی، دهقانی) با سهم شریک",
+        "اندازه‌گیری مساحت زمین با GPS و نقشهٔ ماهواره‌ای",
+        "ثبت کشت‌ها و حساب مقدار تخم برای هر زمین",
+        "ثبت فروش، خرید و مصرف؛ نقد، نسیه و قسطی",
+        "حساب کارگر و مزد (روزانه، ساعتی، به حساب مقدار)",
+        "نوبت آب با یادآوری",
+        "گدام با موجودی و هشدار جنس کهنه",
+        "گزارش فایدهٔ ناخالص و خالص هر زمین و هر کشت",
+        "ساخت گزارش PDF و Excel و چاپ",
+        "دستیار صوتی دری برای ثبت با صدا (اندروید)",
+        "وصل موبایل و کمپیوتر با کد QR",
+        "پشتیبان رمزگذاری‌شده و بازگرداندن",
+        "قفل با رمز، کاربرهای محدود و تاریخچهٔ کارها",
+        "سطل بازیافت برای ثبت‌های پاک‌شده",
+        "رهنمای کشت ۲۳ محصول و پیش‌بینی هوای ۷ روز",
+        "زبان دری، پشتو و انگلیسی؛ حالت روز و شب",
+        "کار کامل بدون انترنت"
+      ],
+      "screenshots": [
+        "https://github.com/user-attachments/assets/81b732bd-a063-4a6e-858c-4a1c07bce7a4",
+        "https://github.com/user-attachments/assets/e2043ac3-9762-4256-b271-25c63d729f32",
+        "https://github.com/user-attachments/assets/0caa301b-c90b-4686-b54a-997175ca54bd",
+        "https://github.com/user-attachments/assets/d350d743-6bcd-48f1-ac4a-b44778b9de31",
+        "https://github.com/user-attachments/assets/84eea51a-bb62-4b42-ae11-3f663e003f1d",
+        "https://github.com/user-attachments/assets/7143fb98-d532-48d3-bf80-3ceff4d9b557",
+        "https://github.com/user-attachments/assets/585a48f9-b6cc-4183-92a4-f4c524106fc5",
+        "https://github.com/user-attachments/assets/cf6a4cca-2ab4-48d3-9f7e-e27c6a8f9b2a",
+        "https://github.com/user-attachments/assets/777fe1ed-b020-43a7-bbb1-e58d413630f9",
+        "https://github.com/user-attachments/assets/572bb47b-d69f-449a-b16d-d883bf6f2c12",
+        "https://github.com/user-attachments/assets/51e652f2-4a64-4217-b7d9-18ccee3e0fa8",
+        "https://github.com/user-attachments/assets/910cd87c-73dd-4cea-a7b4-b66cd1a15029",
+        "https://github.com/user-attachments/assets/0521220e-019e-40e7-9229-2635e929c5e6",
+        "https://github.com/user-attachments/assets/be8291cc-02c5-400a-b3e8-3a51e54bd180",
+        "https://github.com/user-attachments/assets/c42b4a9f-0f67-475b-8467-627558fc21ca",
+        "https://github.com/user-attachments/assets/c84c3030-8fe5-4d87-8d35-6e6b4728143d",
+        "https://github.com/user-attachments/assets/1fd6e733-2ddb-4185-ae8f-c7e7256810ec",
+        "https://github.com/user-attachments/assets/fab51dbc-1c40-4ac0-9a45-6bd847a8c563",
+        "https://github.com/user-attachments/assets/619dc497-6d58-42ae-97f4-3a143873ca95",
+        "https://github.com/user-attachments/assets/5a79cb5a-d9b2-40d4-9851-367e24c3f030",
+        "https://github.com/user-attachments/assets/3fe23c96-1fb3-4c75-b94a-724229b0f788",
+        "https://github.com/user-attachments/assets/180d9ed8-6c3a-4cdb-afca-be2002521b35",
+        "https://github.com/user-attachments/assets/4778cfce-00bd-40b8-80f0-bc1bae1727b6",
+        "https://github.com/user-attachments/assets/5cc49602-eaca-4c3f-9d7d-55e9ff665763",
+        "https://github.com/user-attachments/assets/d050859b-2f72-4878-bfb4-86da4a4e74c5"
+      ],
+      "downloads": [
+        {
+          "platform": "android",
+          "label": "دانلود نسخه اندروید (APK)",
+          "url": "https://github.com/sadatapps/sadatapps.github.io/releases/download/HamrahZeraat-1.3.2/HamrahZeraat-1.3.2.apk",
+          "version": "1.3.2",
+          "size": "95.6 MB"
+        },
+        {
+          "platform": "windows",
+          "label": "دانلود نسخه ویندوز (EXE)",
+          "url": "https://github.com/sadatapps/sadatapps.github.io/releases/download/HamrahZeraat-1.3.2/HamrahZeraat-Setup-1.3.2.exe",
+          "version": "1.3.2",
+          "size": "58.6 MB"
+        }
+      ],
+      "plans": [
+        {
+          "name": "نسخه آزمایشی 7 روز",
+          "price": "رایگان",
+          "features": "نسخهٔ آزمایشی رایگان است و از هر بخش تا ۵ ثبت اجازه می‌دهد"
+        },
+        {
+          "name": "پرو دایمی ",
+          "price": "90 دلار",
+          "features": "استفاده کامل از تمام بخش های نرم افزار کامپیوتر و گوشی اندروید همرای زاعت به طور دایمی یکبار فعالسازی"
+        },
+        {
+          "name": "پرو یکساله",
+          "price": "45 دلار",
+          "features": "استفاده کامل از تمام بخش های نرم افزار کامپیوتر و گوشی اندروید همرای زاعت به طور فعالسازی سالانه"
+        }
+      ],
+      "guide": "اندروید:\n۱. فایل APK را دانلود کنید و روی آن بزنید.\n۲. اگر پیام «نصب از منبع نامعلوم» آمد، در تنظیمات اجازه بدهید.\n۳. «نصب» و بعد «باز کردن» را بزنید.\n۴. زبان را انتخاب کنید، نام کاربری و رمز مدیر را بسازید و کد بازیابی را در جای امن بنویسید.\n\nویندوز:\n۱. فایل HamrahZeraat-Setup-1.3.2.exe را اجرا کنید.\n۲. اگر ویندوز پیام SmartScreen داد: More info و بعد Run anyway را بزنید.\n۳. نصب را تمام کنید و برنامه را باز کنید.\n\nبرای رهنمای کامل با عکس، کتاب «رهنمای کامل همراه زراعت» را دانلود کنید.",
+      "changelog": "تأیید صوتی امن‌تر: «ثبت نکن» و «درست نیست» دیگر چیزی ثبت نمی‌کنند\nپشتیبان و بازگرداندن مطمئن‌تر؛ فایل خراب تشخیص داده می‌شود\nسهم شریک در زمین شریکی و دهقانی از سود کم می‌شود\nنشان دادن سود خالص به دالر (اگر نرخ دالر در تنظیمات باشد)\nحاصل در گزارش‌ها خالص است (مقدار منهای ضایع)\nهشدار جنس کهنه در گدام دقیق‌تر شد\nتخم ثبت‌شده در فورم کشت از گدام کم می‌شود\nعدد منفی و پرداخت بدون شخص دیگر ثبت نمی‌شود\nسرعت بیشتر در فهرست‌های بلند\nخواندن درست عدد اعشاری در گفتار برنامه",
+      "requirements": "اندروید 7 به بالا (هدف: اندروید ۱۶) ویندوز ۱۰ یا ۱۱، ۶۴ بیتی انترنت لازم نیست؛ فقط برای هوا، نقشهٔ ماهواره‌ای تازه و واتساپ",
+      "videos": [
+        {
+          "title": "معرفی برنامه همرای زاعت",
+          "url": "https://www.youtube.com/watch?v=b-G9Af3RMtk"
+        }
+      ],
+      "docs": [
+        {
+          "title": "HamrahZeraat-1.3.2",
+          "url": "https://github.com/sadatapps/sadatapps.github.io/releases/download/HamrahZeraat-1.3.2/-.-.-.-1.3.2.pdf",
+          "size": "4.0 MB"
+        }
+      ],
+      "tr": {}
     }
   ]
 }
