@@ -40,5 +40,99 @@
       "tr": {}
     }
   ],
-  "apps": []
+  "apps": [
+    {
+      "id": "tank-oil-gas-commercial-v100",
+      "name": "سادات نفت و گاز نسخه تجاری",
+      "type": "software",
+      "category": "business",
+      "featured": false,
+      "visible": true,
+      "version": "1.0.0",
+      "size": "14.8 MB",
+      "updated": "2026-12-13",
+      "icon": "media/1797152707421-icon.ico",
+      "tagline": "سیستم جامع و کاملاً آفلاین حسابداری و مدیریت تانک تیل، عمده‌فروشی و شرکت‌های نفت و گاز برای اندروید و ویندوز.",
+      "description": "سادات نفت و گاز نسخه تجاری یک سیستم کامل، سریع و کاملاً آفلاین برای مدیریت دقیق تانک‌های تیل، نمایندگی‌های فروش گاز و شرکت‌های وارداتی و عمده‌فروشی مواد نفتی است. با این برنامه دیگر نیازی به کتابچه‌های کاغذی، حساب‌های پراکنده و خطاهای دستی ندارید. از لحظه خرید تیل به تن و محاسبه کثافت و قیمت فی لیتر، تا ثبت شیفت‌های روزانه و میتر پمپ‌ها، فروش سریع با چاپ بل، کنترل قرضه مشتریان و تأمین‌کنندگان، مدیریت مصارف و ضایعات، و گزارش لحظه‌ای فایده و نقص به افغانی و دالر، همه چیز به صورت یکپارچه و دقیق محاسبه می‌شود. این برنامه بدون نیاز به انترنت روی موبایل اندروید و کمپیوتر ویندوز کار می‌کند و برای حفظ امنیت حساب‌های شرکت مجهز به قفل اثر انگشت و پشتیبان‌گیری خودکار است.",
+      "features": [
+        "ثبت خرید تیل و گاز به تن با تبدیل خودکار به لیتر بر اساس کثافت",
+        "محاسبه خودکار قیمت تمام‌شده هر لیتر و موجودی دقیق مخازن",
+        "ثبت شیفت‌های روزانه، میتر پمپ‌ها و مقایسه مقدار فروش با پول صندوق",
+        "فروش سریع نقدی و قرضی با امکان چاپ بل و ارسال رسید",
+        "مدیریت کامل مشتریان قرضدار، تأمین‌کنندگان و هشدار سررسید پرداخت‌ها",
+        "محاسبه لحظه‌ای فایده و نقص، ترازنامه و حساب شرکا به افغانی و دالر",
+        "ثبت مصارف روزانه، ضایعات، درآمدهای جانبی و بستن صندوق روزانه",
+        "کارکرد صددرصد آفلاین بدون نیاز به انترنت روی اندروید و ویندوز",
+        "قفل امن اثر انگشت و پشتیبان‌گیری خودکار برای حفظ معلومات مالی"
+      ],
+      "screenshots": [
+        "https://github.com/user-attachments/assets/638f4f7f-8d8c-4f78-adb4-5f9981222a2c",
+        "https://github.com/user-attachments/assets/f20c9e59-4897-4938-9c5e-437d9592738c",
+        "https://github.com/user-attachments/assets/db4c69cd-2e92-4ea3-9615-79cb14dc98eb",
+        "https://github.com/user-attachments/assets/f77a948e-391b-4259-b423-8e617c0d0fd4",
+        "https://github.com/user-attachments/assets/87b68038-0285-4c9c-a0f6-2c50d93a6eb6",
+        "https://github.com/user-attachments/assets/6fa3b339-f3c1-4477-a984-858f24a18b73",
+        "https://github.com/user-attachments/assets/9843aaea-9a94-4608-9469-1af83967efc9",
+        "https://github.com/user-attachments/assets/1d863b39-97dd-4385-a231-173fdab8629e",
+        "https://github.com/user-attachments/assets/68b936ef-70b7-47e2-a5aa-7ba1bd04cf7b",
+        "https://github.com/user-attachments/assets/07b20e42-40d6-443d-adb0-10028d00d4fb",
+        "https://github.com/user-attachments/assets/425b22ea-3cbe-4c3c-809b-eb6e0295ac19",
+        "https://github.com/user-attachments/assets/9e152383-f02f-4ff8-a6a8-bb7e74b186a5",
+        "https://github.com/user-attachments/assets/c0e11100-7e26-4970-98ab-fa71ac9c6f51",
+        "https://github.com/user-attachments/assets/b4a4c8b1-a5e7-41d4-82ce-13e4cad7a838",
+        "https://github.com/user-attachments/assets/a7cf5eb7-d147-47f5-ac33-76f9202633d8",
+        "https://github.com/user-attachments/assets/5ef011a2-d9e9-4db3-b86a-1682037469a0"
+      ],
+      "downloads": [
+        {
+          "platform": "android",
+          "label": "دانلود نسخه اندروید (APK)",
+          "url": "https://github.com/sadatapps/sadatapps.github.io/releases/download/tank-oil-gas-commercial-v100/Sadat-Oil-Gas-Commercial-v1.0.0.apk",
+          "version": "1.0.0",
+          "size": "14.8 MB"
+        },
+        {
+          "platform": "windows",
+          "label": "دانلود نسخه ویندوز (EXE)",
+          "url": "https://github.com/sadatapps/sadatapps.github.io/releases/download/tank-oil-gas-commercial-v100/Sadat-Oil-Gas-Commercial-v1.0.0.exe",
+          "version": "1.0.0",
+          "size": "112.0 MB"
+        }
+      ],
+      "plans": [
+        {
+          "name": "نسخه آزمایشی ۷ روزه",
+          "price": "رایگان",
+          "features": "دسترسی محدود به تمام امکانات برای آزمایش برنامه قبل از خرید"
+        },
+        {
+          "name": "پرو ",
+          "price": "100 دلار",
+          "features": "دسترسی کامل به تمام امکانات این نسخه یک ساله میباشد میباشد"
+        },
+        {
+          "name": "نسخه تجاری کامل (لایسنس رسمی)",
+          "price": "200 دلار",
+          "features": "دسترسی کامل به تمام امکانات این نسخه دایمی اش میباشد"
+        }
+      ],
+      "guide": "برای موبایل اندروید: فایل APK را دانلود کرده و روی آن بزنید. اگر پیام مجوز نصب از منابع ناشناس ظاهر شد، گزینه اجازه نصب را فعال کنید و نصب را تکمیل نمایید.\nبرای کمپیوتر ویندوز: فایل نصاب EXE را دانلود و اجرا کنید تا برنامه روی دسکتاپ شما نصب شود.\nپس از باز کردن برنامه، می‌توانید به صورت رایگان تمام بخش‌ها را آزمایش کنید و برای فعال‌سازی نسخه کامل، کد دستگاه خود را جهت دریافت لایسنس ارسال نمایید.",
+      "changelog": "انتشار رسمی نسخه ۱٫۰٫۰ تجاری سادات نفت و گاز برای اندروید و ویندوز\nمحاسبه یکپارچه و دقیق فایده و نقص، موجودی مخازن و حساب صندوق\nافزودن قفل امن اثر انگشت برای باز کردن برنامه و محافظت از حساب‌ها\nطراحی منظم و خوانا برای کار سریع در محیط تانک تیل و دفتر شرکت",
+      "requirements": "اندروید ۷ به بالا، ویندوز ۱۰ و ۱۱ (۶۴ بیتی)",
+      "videos": [
+        {
+          "title": "معرفی نسخه تجاری",
+          "url": "https://www.youtube.com/watch?v=bX2T7KGpyv8"
+        }
+      ],
+      "docs": [
+        {
+          "title": "Sadat Easy Oil Gas v10.0.0 Rahnama Dari",
+          "url": "https://github.com/sadatapps/sadatapps.github.io/releases/download/tank-oil-gas-commercial-v100/Sadat-Easy-Oil-Gas-v10.0.0-Rahnama-Dari.pdf",
+          "size": "1.2 MB"
+        }
+      ],
+      "tr": {}
+    }
+  ]
 }
